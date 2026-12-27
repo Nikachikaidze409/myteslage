@@ -22,6 +22,7 @@ export type Database = {
           redeemed_at: string | null
           redeemed_by: string | null
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -44,6 +45,7 @@ export type Database = {
           name: string
           token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           name: string
@@ -63,6 +65,7 @@ export type Database = {
           expires_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -101,6 +104,7 @@ export type Database = {
           upgrade_from_subscription_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           attempt_no?: number
@@ -176,6 +180,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active_device_id?: string | null
           active_device_label?: string | null
@@ -207,6 +212,7 @@ export type Database = {
           purpose: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           claimed_at?: string
           fingerprint_hash: string
@@ -234,6 +240,7 @@ export type Database = {
           reason: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           decision: string
@@ -286,6 +293,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           auto_renew?: boolean
           cancel_at_period_end?: boolean | null
@@ -344,6 +352,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -361,7 +370,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      cleanup_route_api_events: { Args: never; Returns: undefined }
+      cleanup_route_api_events: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       has_active_subscription: {
         Args: { check_env?: string; user_uuid: string }
         Returns: boolean

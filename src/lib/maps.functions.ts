@@ -11,8 +11,12 @@ export const getMapsBrowserKey = createServerFn({ method: "GET" }).handler(
   async () => {
     // TESLANAVI_BROWSER_KEY is the sole browser key source. The SERVER key
     // (Routes, Places, Roads, Geocoding) is never returned to the browser.
-    // New key first; old key stays as fallback.
-    const candidates = [process.env["TMap_Browser_Key_New"], process.env["TESLANAVI_BROWSER_KEY"]];
+    // Newest key first; older keys are used only when a newer one is not set.
+    const candidates = [
+      process.env["TMap_Browser_Key_12282026"],
+      process.env["TMap_Browser_Key_New"],
+      process.env["TESLANAVI_BROWSER_KEY"],
+    ];
     const browser = candidates.find((k) => k && k.trim());
     return { key: browser ? browser.trim() : null };
   },
